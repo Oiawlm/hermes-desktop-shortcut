@@ -1,6 +1,6 @@
 ---
 name: hermes-desktop-shortcut
-description: Windows Hermes Agent desktop shortcut — one script, beautiful Windows Terminal, admin mode, auto-loads using-superpowers. Only needs a working directory path.
+description: Use when user wants to create a Windows desktop shortcut for Hermes Agent — triggers on phrases like "创建桌面快捷方式", "桌面快捷键", "desktop shortcut", "终端太丑", "界面不好看", or after fresh Hermes install. Creates a beautiful Windows Terminal shortcut with admin mode, official icon, and auto-loaded superpowers skill.
 version: 2.0.0
 author: Oiawlm
 license: MIT
@@ -9,43 +9,38 @@ platforms: [windows]
 
 # Hermes Desktop Shortcut
 
-一键生成 Hermes Agent Windows 桌面快捷方式。一个脚本搞定一切。
+When the user asks for a desktop shortcut, follow these steps.
 
-## 效果
+## Step 1: Ask for working directory
 
-- Windows Terminal 界面（不是老控制台）
-- 管理员模式（UAC 确认后启动）
-- 官方 Hermes 图标
-- 自动加载 using-superpowers skill
+If the user didn't specify a working directory, ask:
 
-## 安装
+> "Which folder should Hermes start in? (e.g., D:\Download\Agent Vault)"
 
-```bash
-hermes skills install Oiawlm/hermes-desktop-shortcut
-```
-
-或直接 clone：
-
-```bash
-git clone https://github.com/Oiawlm/hermes-desktop-shortcut.git
-```
-
-## 使用
-
-一条命令，只需要指定工作目录：
+## Step 2: Run the setup script
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File setup.ps1 -WorkDir "D:\Download\Agent Vault"
+powershell -ExecutionPolicy Bypass -File scripts/setup.ps1 -WorkDir "<user's path>"
 ```
 
-脚本自动完成：
-1. 设置 Windows Terminal 为系统默认终端（注册表）
-2. 找到 hermes.exe
-3. 找到官方图标
-4. 创建桌面 Hermes.lnk（管理员模式 + WT + using-superpowers）
+The script automatically:
+- Sets Windows Terminal as system default terminal (registry)
+- Finds hermes.exe and official icon
+- Creates desktop `Hermes.lnk` with admin mode, WT interface, and `using-superpowers` auto-load
 
-## 陷阱
+## Step 3: Confirm
 
-- **需要 Windows Terminal**：如果系统没装，先 `winget install Microsoft.WindowsTerminal`
-- **UAC 弹窗**：管理员模式每次双击都会弹 UAC 确认框
-- **wt.exe TargetPath**：管理员模式用 wt.exe 当 TargetPath 而非 powershell.exe，因为 UAC 提权会绕过默认终端设置，掉回老控制台
+Tell the user:
+- Shortcut created on desktop
+- Double-click to launch (UAC prompt will appear)
+- Opens in Windows Terminal (not ugly conhost)
+
+## Pitfalls
+
+- Windows Terminal must be installed (`winget install Microsoft.WindowsTerminal` if missing)
+- Admin mode means UAC prompt on every launch — expected behavior
+- The script uses `wt.exe` as TargetPath (not powershell.exe) because admin flag + powershell.exe = conhost bypass
+
+## Reference
+
+Repo: https://github.com/Oiawlm/hermes-desktop-shortcut

@@ -1,14 +1,20 @@
 # Hermes Desktop Shortcut
 
-一键生成 Hermes Agent Windows 桌面快捷方式。Windows Terminal + 管理员模式 + 官方图标 + 自动加载 superpowers。
+让你的 Hermes Agent 帮你一键创建漂亮的桌面快捷方式。
 
-## 一条命令
+## 安装
 
-```powershell
-powershell -ExecutionPolicy Bypass -File setup.ps1 -WorkDir "D:\Download\Agent Vault"
+```bash
+hermes skills install Oiawlm/hermes-desktop-shortcut
 ```
 
-只需要告诉脚本你的 Hermes 工作目录在哪，其他全自动。
+## 使用
+
+装好之后，对 Hermes 说：
+
+> "帮我创建桌面快捷方式"
+
+Agent 会问你要在哪个目录打开，然后全自动搞定。
 
 ## 效果
 
@@ -17,23 +23,19 @@ powershell -ExecutionPolicy Bypass -File setup.ps1 -WorkDir "D:\Download\Agent V
 - 官方 Hermes 图标
 - 启动时自动加载 `using-superpowers` skill
 
-## 安装
+## 手动使用
 
-```bash
-hermes skills install Oiawlm/hermes-desktop-shortcut
-```
+也可以直接跑脚本：
 
-或：
-
-```bash
-git clone https://github.com/Oiawlm/hermes-desktop-shortcut.git
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1 -WorkDir "D:\Download\Agent Vault"
 ```
 
 ## 前置条件
 
 - Windows 10/11
 - [Hermes Agent](https://hermes-agent.nousresearch.com) 已安装
-- Windows Terminal（如未安装：`winget install Microsoft.WindowsTerminal`）
+- Windows Terminal（`winget install Microsoft.WindowsTerminal`）
 
 ## 许可
 
